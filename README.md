@@ -3,7 +3,8 @@
 DA 591 Data Science and Analytic Practicum, Group 4 (Kiruok Fancy, Izuchukwu Mac-Anthony, Edwin Mutwo),
 The Catholic University of America.
 
-A Streamlit app that estimates, from 21 BRFSS 2015 survey answers, the probability of reporting no diabetes,
+A Streamlit app that estimates, from 21 BRFSS 2015 survey answers (result shown when the user selects
+"Estimate my risk"), the probability of reporting no diabetes,
 prediabetes or diabetes, raises a screening flag with the decision rule chosen in RQ1, and explains each estimate
 with exact SHAP values.
 
@@ -48,9 +49,10 @@ log-transformed and standardized, and the two day counts are divided by 30, as i
 
 - The exported model reproduces the RQ1 final model exactly: 241 trees, test macro-F1 0.4531 and the test confusion
   matrix [[33875, 4305, 4561], [412, 237, 277], [2203, 1541, 3325]] on all 50,736 test respondents.
-- 24 automated tests (`tests/test_calculator.py`): the whole test set through the app's own input coding; 300 reference
+- 26 automated tests (`tests/test_calculator.py`): the whole test set through the app's own input coding; 300 reference
   predictions; explanations adding up to the model output; age groups, BMI formulas and input validation; and the
-  Streamlit app itself (default run, high-risk answers, the three height/weight modes, out-of-range BMI, implausible height and weight).
+  Streamlit app itself (no result before the button, result matching the model after it, stale results hidden
+  when answers change, high-risk answers, the three height/weight modes, out-of-range BMI, implausible height and weight).
 
 ## Limits
 
