@@ -3,8 +3,8 @@
 DA 591 Data Science and Analytic Practicum, Group 4 (Kiruok Fancy, Izuchukwu Mac-Anthony, Edwin Mutwo),
 The Catholic University of America.
 
-A Streamlit app that estimates, from 21 BRFSS 2015 survey answers (result shown when the user selects
-"Estimate my risk"), the probability of reporting no diabetes,
+A Streamlit app in three screens (a welcome page, a five-step questionnaire with a progress tracker, and the result)
+that estimates, from 21 BRFSS 2015 survey answers, the probability of reporting no diabetes,
 prediabetes or diabetes, raises a screening flag with the decision rule chosen in RQ1, and explains each estimate
 with exact SHAP values.
 
@@ -35,7 +35,8 @@ The export rebuilds a byte-identical model file.
 | `risk_model.py` | Input coding, prediction, flag, explanations (no Streamlit code, so it can be tested) |
 | `model/final_xgb.json` | The final model: untreated XGBoost, 241 trees (depth 4, min child weight 10, column share 1.0) |
 | `model/config.json` | Normalization (log-BMI mean 3.322882, SD 0.209691), decision weights (1, 27.5238, 3.1748), survey base rates, test-set performance and percentile tables |
-| `.streamlit/config.toml` | Theme |
+| `assets/cua_logo.png` | University logo shown in the header |
+| `.streamlit/config.toml` | Theme (CUA red) |
 
 ## How answers are used
 
@@ -49,10 +50,10 @@ log-transformed and standardized, and the two day counts are divided by 30, as i
 
 - The exported model reproduces the RQ1 final model exactly: 241 trees, test macro-F1 0.4531 and the test confusion
   matrix [[33875, 4305, 4561], [412, 237, 277], [2203, 1541, 3325]] on all 50,736 test respondents.
-- 26 automated tests (`tests/test_calculator.py`): the whole test set through the app's own input coding; 300 reference
+- 25 automated tests (`tests/test_calculator.py`): the whole test set through the app's own input coding; 300 reference
   predictions; explanations adding up to the model output; age groups, BMI formulas and input validation; and the
-  Streamlit app itself (no result before the button, result matching the model after it, stale results hidden
-  when answers change, high-risk answers, the three height/weight modes, out-of-range BMI, implausible height and weight).
+  Streamlit app itself (welcome page and step navigation, result matching the model, answers kept across steps
+  and after "Edit my answers", reset by "Start a new assessment", the three height/weight modes, out-of-range BMI, implausible height and weight blocking "Next").
 
 ## Limits
 
